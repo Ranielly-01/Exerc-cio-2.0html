@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário - Login e Cadastro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #1A1A1A;
+            color: #FFFFFF;
+            line-height: 1.6;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            padding-top: 48px;
+            padding-bottom: 48px;
+        }
+
+        .container {
+            background-color: #1A1A1A;
+        }
+
+        .form-wrapper {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #F0A8D8;
+            margin-bottom: 8px;
+            text-shadow: 0 0 8px rgba(240, 168, 216, 0.4), 0 0 16px rgba(240, 168, 216, 0.2);
+            letter-spacing: 0.5px;
+        }    
+        
+        .header p {
+            font-size: 16px;
+            color: #CCCCCC;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #F0A8D8;
+            margin-bottom: 8px;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            background-color: transparent;
+            border: none;
+            border-bottom: 2px solid #F0A8D8;
+            padding: 12px 0;
+            font-size: 16px;
+            color: #FFFFFF;
+            transition: border-color 0.1s ease;
+            font-family: inherit;
+        }
+
+        .form-input::placeholder {
+            color: #888888;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-bottom-color: #F0A8D8;
+            
+        }
+
+        .form-input.error {
+            border-bottom-color: #F0A8D8;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #F0A8D8;
+        }
+
+        .radio-option label {
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 400;
+            color: #FFFFFF;
+        }
+
+        .error-message {
+            display: none;
+            padding: 12px;
+            border-left: 4px solid #F0A8D8;
+            background-color: rgba(#F0A8D8, 0.1);
+            color: #F0A8D8;
+            font-size: 13px;
+            margin-bottom: 8px;
+            border-radius: 2px;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .field-error {
+            display: none;
+            font-size: 12px;
+            color: #F0A8D8;
+            margin-top: 4px;
+        }
+
+        .field-error.show {
+            display: block;
+        }
+
+        .success-message {
+            display: none;
+            padding: 16px;
+            border-left: 4px solid #16A34A;
+            background-color: #DCFCE7;
+            color: #15803D;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .form-button {
+            width: 100%;
+            padding: 12px 24px;
+            margin-top: 32px;
+            font-size: 16px;
+            font-weight: 500;
+            border: 2px solid #F0A8D8;
+            background-color: #F0A8D8;
+            color: #FFFFFF;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+
+        .form-button:hover {
+            background-color: #0A0E27;
+            background: linear-gradient(135deg, #0A0E27 0%, #1a0f2e 100%);
+            color: #FFFFFF;
+        }
+
+        .form-button:active {
+            transform: scale(0.98);
+        }
+
+        .form-button-secondary {
+            width: 100%;
+            padding: 12px 24px;
+            margin-top: 16px;
+            font-size: 14px;
+            font-weight: 500;
+            border: 2px solid #000000;
+            background-color: #0A0E27;
+            background: linear-gradient(135deg, #0A0E27 0%, #1a0f2e 100%);
+            color: #FFFFFF;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+
+        .form-button-secondary:hover {
+            background-color: #F0A8D8;
+            color: #FFFFFF;
+        }
+
+        .form-button-secondary:active {
+            transform: scale(0.98);
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input-label {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: 2px dashed #F0A8D8;
+            border-radius: 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            background-color: #0A0E27;
+            background: linear-gradient(135deg, #0A0E27 0%, #1a0f2e 100%);
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .file-input-label:hover {
+            background-color: rgba(240, 168, 216, 0.15);
+            border-color: #F0A8D8;
+            
+        }
+
+        #foto {
+            display: none;
+        }
+
+        .file-name {
+            display: block;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #CCCCCC;
+        }
+
+        .preview-image {
+            display: none;
+            margin-top: 12px;
+            max-width: 100%;
+            max-height: 200px;
+            border: 1px solid #F0A8D8;
+            border-radius: 4px;
+        }
+
+        .preview-image.show {
+            display: block;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .page {
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-wrapper">
+            <!-- PÁGINA DE LOGIN -->
+            <div id="loginPage" class="page">
+                <!-- Cabeçalho -->
+                <div class="header">
+                    <h1>Acesso</h1>
+                    <p>Faça login em sua conta</p>
+                </div>
+
+                <!-- Formulário de Login -->
+                <form id="loginForm">
+                    <!-- Mensagem de Erro Geral -->
+                    <div id="loginErrorMessage" class="error-message"></div>
+
+                    <!-- Campo Email -->
+                    <div class="form-group">
+                        <label for="loginEmail" class="form-label">Email</label>
+                        <input
+                            id="loginEmail"
+                            type="email"
+                            name="email"
+                            placeholder="seu.email@exemplo.com"
+                            class="form-input"
+                            required
+                        >
+                        <div id="loginEmailError" class="field-error"></div>
+                    </div>
+
+                    <!-- Campo Senha -->
+                    <div class="form-group">
+                        <label for="loginPassword" class="form-label">Senha</label>
+                        <input
+                            id="loginPassword"
+                            type="password"
+                            name="password"
+                            placeholder="••••••••"
+                            class="form-input"
+                            required
+                        >
+                        <div id="loginPasswordError" class="field-error"></div>
+                    </div>
+
+                    <!-- Botão de Login -->
+                    <button type="submit" class="form-button">Entrar</button>
+                </form>
+            </div>
+
+            <!-- PÁGINA DE CADASTRO -->
+            <div id="cadastroPage" class="page hidden">
+                <!-- Cabeçalho -->
+                <div class="header">
+                    <h1>Cadastro</h1>
+                    <p>Crie sua conta preenchendo os dados abaixo</p>
+                </div>
+
+                <!-- Formulário de Cadastro -->
+                <form id="cadastroForm">
+                    <!-- Mensagem de Sucesso -->
+                    <div id="successMessage" class="success-message"></div>
+
+                    <!-- Campo Nome -->
+                    <div class="form-group">
+                        <label for="nome" class="form-label">Nome Completo</label>
+                        <input
+                            id="nome"
+                            type="text"
+                            name="nome"
+                            placeholder="João da Silva"
+                            class="form-input"
+                            required
+                        >
+                        <div id="nomeError" class="field-error"></div>
+                    </div>
+
+                    <!-- Campo Email -->
+                    <div class="form-group">
+                        <label for="cadastroEmail" class="form-label">Email</label>
+                        <input
+                            id="cadastroEmail"
+                            type="email"
+                            name="email"
+                            placeholder="seu.email@exemplo.com"
+                            class="form-input"
+                            required
+                        >
+                        <div id="cadastroEmailError" class="field-error"></div>
+                    </div>
+
+                    <!-- Campo CPF -->
+                    <div class="form-group">
+                        <label for="cpf" class="form-label">CPF</label>
+                        <input
+                            id="cpf"
+                            type="text"
+                            name="cpf"
+                            placeholder="000.000.000-00"
+                            class="form-input"
+                            required
+                        >
+                        <div id="cpfError" class="field-error"></div>
+                    </div>
+
+                    <!-- Campo Sexo -->
+                    <div class="form-group">
+                        <label class="form-label">Sexo</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="masculino" name="sexo" value="masculino" required>
+                                <label for="masculino">Masculino</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="feminino" name="sexo" value="feminino" required>
+                                <label for="feminino">Feminino</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="outro" name="sexo" value="outro" required>
+                                <label for="outro">Outro</label>
+                            </div>
+                        </div>
+                        <div id="sexoError" class="field-error"></div>
+                    </div>
+
+                    <!-- Campo Data de Nascimento -->
+                    <div class="form-group">
+                        <label for="dataNascimento" class="form-label">Data de Nascimento</label>
+                        <input
+                            id="dataNascimento"
+                            type="date"
+                            name="dataNascimento"
+                            class="form-input"
+                            required
+                        >
+                        <div id="dataNascimentoError" class="field-error"></div>
+                    </div>
+
+                    <!-- Campo Telefone -->
+                    <div class="form-group">
+                        <label for="telefone" class="form-label">Telefone</label>
+                        <input
+                            id="telefone"
+                            type="tel"
+                            name="telefone"
+                            placeholder="(11) 99999-9999"
+                            class="form-input"
+                            required
+                        >
+                        <div id="telefoneError" class="field-error"></div>
+                    </div>
+
+                    <!-- Campo Endereço -->
+                    <div class="form-group">
+                        <label for="endereco" class="form-label">Endereço</label>
+                        <input
+                            id="endereco"
+                            type="text"
+                            name="endereco"
+                            placeholder="Rua das Flores, 123 - Apt 456"
+                            class="form-input"
+                            required
+                        >
+                        <div id="enderecoError" class="field-error"></div>
+                    </div>
+
+                    <!-- Campo Foto -->
+                    <div class="form-group">
+                        <label for="foto" class="form-label">Foto do Cadastrante</label>
+                        <div class="file-input-wrapper">
+                            <label for="foto" class="file-input-label">
+                                + Clique para adicionar foto
+                            </label>
+                            <input
+                                id="foto"
+                                type="file"
+                                name="foto"
+                                accept="image/*"
+                            >
+                            <span id="fileName" class="file-name"></span>
+                            <img id="preview" class="preview-image" alt="Preview da foto">
+                        </div>
+                    </div>
+
+                    <!-- Botão de Cadastro -->
+                    <button type="submit" class="form-button">Cadastrar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Elementos do Login
+        const loginForm = document.getElementById('loginForm');
+        const loginPage = document.getElementById('loginPage');
+        const cadastroPage = document.getElementById('cadastroPage');
+        const loginEmail = document.getElementById('loginEmail');
+        const loginPassword = document.getElementById('loginPassword');
+        const loginErrorMessage = document.getElementById('loginErrorMessage');
+        const loginEmailError = document.getElementById('loginEmailError');
+        const loginPasswordError = document.getElementById('loginPasswordError');
+
+        // Elementos do Cadastro
+        const cadastroForm = document.getElementById('cadastroForm');
+        const successMessage = document.getElementById('successMessage');
+        const fotoInput = document.getElementById('foto');
+        const fileNameSpan = document.getElementById('fileName');
+        const previewImage = document.getElementById('preview');
+
+        // Função para mostrar/esconder páginas
+        function showPage(page) {
+            loginPage.classList.add('hidden');
+            cadastroPage.classList.add('hidden');
+            if (page === 'login') {
+                loginPage.classList.remove('hidden');
+            } else if (page === 'cadastro') {
+                cadastroPage.classList.remove('hidden');
+            }
+        }
+
+        // Função para limpar erros
+        function clearErrors() {
+            loginErrorMessage.classList.remove('show');
+            loginErrorMessage.textContent = '';
+            loginEmailError.classList.remove('show');
+            loginEmailError.textContent = '';
+            loginPasswordError.classList.remove('show');
+            loginPasswordError.textContent = '';
+            loginEmail.classList.remove('error');
+            loginPassword.classList.remove('error');
+        }
+
+        // Validação de Email - mais rigorosa
+        function validateEmail(email) {
+            const emailRegex = /^[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            return emailRegex.test(email);
+        }
+
+        // Validação de Senha
+        function validatePassword(password) {
+            return password.length >= 6;
+        }
+
+        // Validação de Telefone
+        function validateTelefone(telefone) {
+            const telefoneRegex = /^\(?\d{2}\)?\s?9?\d{4}-?\d{4}$/;
+            return telefoneRegex.test(telefone.replace(/\s/g, ''));
+        }
+
+        // Validação de CPF
+        function validateCPF(cpf) {
+            const cleanCPF = cpf.replace(/\D/g, '');
+            return cleanCPF.length === 11 && /^\d+$/.test(cleanCPF);
+        }
+
+        // Validação de Nome
+        function validateNome(nome) {
+            return nome.length >= 3 && /^[a-zA-Z\u00C0-\u00ff\s]+$/.test(nome);
+        }
+
+
+        // Evento de Submit do Login
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            clearErrors();
+
+            const email = loginEmail.value.trim();
+            const password = loginPassword.value.trim();
+            let hasError = false;
+
+            // Validar Email
+            if (!email) {
+                loginEmailError.textContent = 'Email é obrigatório';
+                loginEmailError.classList.add('show');
+                loginEmail.classList.add('error');
+                hasError = true;
+            } else if (!validateEmail(email)) {
+                loginEmailError.textContent = 'Email inválido. Use o formato: exemplo@email.com';
+                loginEmailError.classList.add('show');
+                loginEmail.classList.add('error');
+                hasError = true;
+            }
+
+            // Validar Senha
+            if (!password) {
+                loginPasswordError.textContent = 'Senha é obrigatória';
+                loginPasswordError.classList.add('show');
+                loginPassword.classList.add('error');
+                hasError = true;
+            } else if (!validatePassword(password)) {
+                loginPasswordError.textContent = 'Senha deve ter no mínimo 6 caracteres';
+                loginPasswordError.classList.add('show');
+                loginPassword.classList.add('error');
+                hasError = true;
+            }
+
+            // Se não houver erros, ir para cadastro
+            if (!hasError) {
+                console.log('Login realizado:', { email, password });
+                loginForm.reset();
+                showPage('cadastro');
+            }
+        });
+
+        // Manipular upload de foto
+        fotoInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                fileNameSpan.textContent = 'Arquivo: ' + file.name;
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    previewImage.src = event.target.result;
+                    previewImage.classList.add('show');
+                };
+                reader.readAsDataURL(file);
+            } else {
+                fileNameSpan.textContent = '';
+                previewImage.classList.remove('show');
+            }
+        });
+
+        // Evento de Submit do Cadastro
+        cadastroForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            successMessage.classList.remove('show');
+            successMessage.textContent = '';
+
+            const formData = {
+                nome: document.getElementById('nome').value.trim(),
+                email: document.getElementById('cadastroEmail').value.trim(),
+                cpf: document.getElementById('cpf').value.trim(),
+                sexo: document.querySelector('input[name="sexo"]:checked')?.value || '',
+                dataNascimento: document.getElementById('dataNascimento').value,
+                telefone: document.getElementById('telefone').value.trim(),
+                endereco: document.getElementById('endereco').value.trim(),
+            };
+
+            // Validação básica
+            if (!formData.nome || !formData.email || !formData.cpf || !formData.sexo || !formData.dataNascimento || !formData.telefone || !formData.endereco) {
+                alert('Por favor, preencha todos os campos');
+                return;
+            }
+
+            // Validar Nome
+            if (!validateNome(formData.nome)) {
+                alert('Nome deve ter no mínimo 3 caracteres e conter apenas letras');
+                return;
+            }
+
+            // Validar Email
+            if (!validateEmail(formData.email)) {
+                alert('Email inválido. Use o formato: exemplo@email.com');
+                return;
+            }
+
+            // Validar CPF
+            if (!validateCPF(formData.cpf)) {
+                alert('CPF inválido. Deve conter 11 dígitos numéricos');
+                return;
+            }
+
+            // Validar Telefone
+            if (!validateTelefone(formData.telefone)) {
+                alert('Telefone inválido. Use o formato: (11) 99999-9999 ou 11999999999');
+                return;
+            }
+
+
+            // Cadastro bem-sucedido
+            console.log('Cadastro realizado:', formData);
+            successMessage.textContent = 'Cadastro realizado com sucesso!';
+            successMessage.classList.add('show');
+            
+            setTimeout(() => {
+                cadastroForm.reset();
+                previewImage.classList.remove('show');
+                fileNameSpan.textContent = '';
+                showPage('login');
+            }, 2000);
+        });
+
+        // Inicializar mostrando a página de login
+        showPage('login');
+    </script>
+</body>
+</html>
+
